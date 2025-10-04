@@ -1,4 +1,7 @@
-export function buildUriWithParams(uri: string, params?: { [key: string]: any }) {
+export function buildUriWithParams(
+    uri: string,
+    params?: { [key: string]: any }
+) {
     if (!params) {
         return uri;
     }
@@ -17,9 +20,7 @@ export function buildUriWithParams(uri: string, params?: { [key: string]: any })
             return current;
         });
 
-    const uriWithParams = args.length > 0
-        ? `${uri}?${args}`
-        : uri;
+    const uriWithParams = args.length > 0 ? `${uri}?${args}` : uri;
 
     return uriWithParams;
 }

@@ -1,11 +1,11 @@
-import { Colors } from "@/constants/theme";
-import { CoinModel } from "@/hooks/api/coin/types";
+import { Colors } from '@/constants/theme';
+import { CoinModel } from '@/hooks/api/coin/types';
 import { useColorScheme } from '@/hooks/theme/use-color-scheme';
-import { roundTo } from "@/utils/numberHelpers";
-import { Image } from "expo-image";
-import { StyleSheet, View } from "react-native";
-import { ThemedText } from "../themedText";
-import { ThemedView } from "../themedView";
+import { formatToCurrency, roundTo } from '@/utils/numberHelpers';
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
+import { ThemedText } from '../themedText';
+import { ThemedView } from '../themedView';
 
 interface CoinMarketListItemProps {
     coin: CoinModel;
@@ -15,11 +15,14 @@ const CoinMarketListItem = ({ coin }: CoinMarketListItemProps) => {
     const colorScheme = useColorScheme();
 
     const changePercentage24h = roundTo(coin.price_change_percentage_24h, 2);
-    const changePercentage24hColor = changePercentage24h > 0
-     ? Colors[colorScheme ?? 'light'].green
-     : changePercentage24h < 0
-       ? Colors[colorScheme ?? 'light'].red
-       : Colors[colorScheme ?? 'light'].textSecondary;
+    const changePercentage24hColor =
+        changePercentage24h > 0
+            ? Colors[colorScheme ?? 'light'].green
+            : changePercentage24h < 0
+            ? Colors[colorScheme ?? 'light'].red
+            : Colors[colorScheme ?? 'light'].textSecondary;
+
+    const priceText = formatToCurrency(coin.current_price);
 
     return (
         <ThemedView style={styles.container}>
@@ -29,21 +32,21 @@ const CoinMarketListItem = ({ coin }: CoinMarketListItemProps) => {
                 <ThemedText>{coin.name}</ThemedText>
             </View>
             <View style={styles.priceContainer}>
-                <ThemedText>${coin.current_price}</ThemedText>
+                <ThemedText>{priceText}</ThemedText>
                 <ThemedText style={{ color: changePercentage24hColor }}>
                     {changePercentage24h}%
                 </ThemedText>
             </View>
         </ThemedView>
-    )
+    );
 };
 
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: 12,
-        gap: 10
+        paddingVertical: 12,
+        gap: 10,
     },
     image: {
         width: 44,
@@ -51,14 +54,14 @@ const styles = StyleSheet.create({
     },
     textContainer: {
         flexDirection: 'column',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
     },
     priceContainer: {
         flexDirection: 'column',
         justifyContent: 'space-between',
         marginLeft: 'auto',
-        alignItems: 'flex-end'
-    }
+        alignItems: 'flex-end',
+    },
 });
 
 export default CoinMarketListItem;

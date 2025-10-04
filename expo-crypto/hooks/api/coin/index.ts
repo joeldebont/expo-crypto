@@ -1,18 +1,20 @@
-import { localStorage } from "@/app/_layout";
-import { buildUriWithParams } from "@/utils/uriHelper";
-import { UndefinedInitialDataOptions, useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { CoinModel, SearchCoinMarketsModel } from "./types";
+import { localStorage } from '@/app/_layout';
+import { buildUriWithParams } from '@/utils/uriHelper';
+import { UndefinedInitialDataOptions, useQuery } from '@tanstack/react-query';
+import axios from 'axios';
+import { CoinModel, SearchCoinMarketsModel } from './types';
 
 const coinQueryKeyBase = 'coin';
 export const coinMarketsSearchQueryKeyExtension = '.searchMarkets';
 
-export const buildCoinQueryKey = (queryKeyExtension: string, queryParams?: any) => {
+export const buildCoinQueryKey = (
+    queryKeyExtension: string,
+    queryParams?: any
+) => {
     return [coinQueryKeyBase, queryKeyExtension, queryParams];
 };
 
 const useCoin = () => {
-
     const baseUrl = 'https://api.coingecko.com/api/v3/coins';
 
     const searchCoinMarkets = async (params?: SearchCoinMarketsModel) => {
@@ -23,9 +25,20 @@ const useCoin = () => {
 
     const useSearchCoinMarkets = (
         params?: SearchCoinMarketsModel,
-        options?: Omit<UndefinedInitialDataOptions<CoinModel[], Error, CoinModel[], readonly unknown[]>, 'queryKey' | 'queryFn'>,
+        options?: Omit<
+            UndefinedInitialDataOptions<
+                CoinModel[],
+                Error,
+                CoinModel[],
+                readonly unknown[]
+            >,
+            'queryKey' | 'queryFn'
+        >
     ) => {
-        const queryKey = buildCoinQueryKey(coinMarketsSearchQueryKeyExtension, params);
+        const queryKey = buildCoinQueryKey(
+            coinMarketsSearchQueryKeyExtension,
+            params
+        );
 
         return useQuery<CoinModel[]>({
             ...options,
@@ -34,10 +47,13 @@ const useCoin = () => {
                 try {
                     const response = await searchCoinMarkets(params);
 
-                    localStorage.set(queryKey.toString(), JSON.stringify(response.data));
-                    
+                    localStorage.set(
+                        queryKey.toString(),
+                        JSON.stringify(response.data)
+                    );
+
                     return response.data;
-                } catch(error) {
+                } catch (error) {
                     throw error;
                 }
             },
@@ -52,7 +68,7 @@ const useCoin = () => {
     };
 
     return {
-        useSearchCoinMarkets
+        useSearchCoinMarkets,
     };
 };
 
